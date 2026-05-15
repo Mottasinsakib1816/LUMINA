@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA — Gastronomy Reimagined</title>
+    <meta name="description" content="Experience the intersection of art and flavor at Lumina. A luxury fine dining sanctuary designed for the most discerning palates.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function() {
+            const theme = localStorage.getItem('lumina-theme');
+            if (theme === 'light') document.documentElement.classList.add('light-mode');
+            // Apply to body if documentElement was too early, but usually class on html is better
+            // and we can target body.light-mode in CSS.
+            // Actually, my CSS uses body.light-mode. Let's use document.body if it exists or DOMContentLoaded.
+            // To be safest for blocking, we add to html and change CSS to html.light-mode or target body.
+        })();
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="main-nav">
+        <div class="nav-inner">
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links-left">
+                <a href="products.html" class="nav-link">Cuisine</a>
+                <a href="#experience" class="nav-link">Experience</a>
+            </div>
+            <a href="index.html" class="nav-logo">LUMINA</a>
+            <div class="nav-links-right">
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#private-dining" class="nav-link">Private Dining</a>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; position:absolute; right:var(--gutter)">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+                <button class="nav-cart" id="cart-toggle" aria-label="Open cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="products.html" class="mobile-link">Cuisine</a>
+        <a href="#experience" class="mobile-link">Experience</a>
+        <a href="#events" class="mobile-link">Events</a>
+        <a href="#private-dining" class="mobile-link">Private Dining</a>
+        <a href="checkout.html" class="mobile-link">Cart</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80" alt="Fine dining atmosphere" class="hero-bg-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <span class="label-caps hero-label animate-in">GASTRONOMY REIMAGINED</span>
+            <h1 class="hero-title animate-in">
+                Where <em>Culinary Art</em><br>Meets Perfection
+            </h1>
+            <p class="hero-subtitle animate-in">Experience the intersection of art and flavor in a sanctuary designed for the most discerning palates.</p>
+            <div class="hero-actions animate-in">
+                <a href="#reserve" class="btn btn-primary btn-glow">Reserve a Table</a>
+                <a href="products.html" class="btn btn-ghost">Explore Menu</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+            <span class="label-caps">Scroll</span>
+        </div>
+    </section>
+
+    <!-- Art of Plating Section -->
+    <section class="section section-plating" id="plating">
+        <div class="container">
+            <div class="plating-grid">
+                <div class="plating-content reveal">
+                    <span class="label-caps section-label">THE CULINARY CRAFT</span>
+                    <h2 class="headline-md">The Art of <em>Plating</em></h2>
+                    <p class="body-lg">Every dish at Lumina is a testament to visual storytelling. We believe that the eyes dine first, crafting edible landscapes that balance symmetry, color, and texture to evoke emotion before the first bite.</p>
+                    <a href="products.html" class="btn btn-ghost">VIEW THE GALLERY</a>
+                </div>
+                <div class="plating-image reveal">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&q=80" alt="The Art of Plating" loading="lazy">
+                        <div class="image-frame-border"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section section-experience" id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="label-caps section-label">IMMERSIVE LUXURY</span>
+                <h2 class="headline-md">The Lumina <em>Experience</em></h2>
+                <p class="body-lg section-desc">Defining the future of sensory luxury. From the bespoke soundscapes to the precision-tuned lighting, every element of our space is orchestrated to heighten your senses.</p>
+            </div>
+            <div class="experience-grid">
+                <div class="experience-card glass-card reveal">
+                    <div class="experience-card-img">
+                        <img src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=600&q=80" alt="Vintage Cellar" loading="lazy">
+                    </div>
+                    <div class="experience-card-content">
+                        <span class="label-caps">CURATED COLLECTION</span>
+                        <h3 class="headline-sm">Vintage Cellar</h3>
+                        <p class="body-md">A curated collection of over 500 rare labels from the world's most prestigious vineyards.</p>
+                    </div>
+                </div>
+                <div class="experience-card glass-card reveal">
+                    <div class="experience-card-img">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80" alt="Chef's Table" loading="lazy">
+                    </div>
+                    <div class="experience-card-content">
+                        <span class="label-caps">FRONT ROW</span>
+                        <h3 class="headline-sm">Chef's Table</h3>
+                        <p class="body-md">Front-row seats to the culinary alchemy. Watch our masters transform ingredients into art.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="section section-featured" id="events">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="label-caps section-label">SIGNATURE CREATIONS</span>
+            </div>
+            <div class="featured-grid" id="featured-grid">
+                <!-- Populated by JS at bottom -->
+            </div>
+            <div class="section-cta reveal">
+                <a href="products.html" class="btn btn-ghost">View Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Private Dining Section -->
+    <section class="section section-private" id="private-dining">
+        <div class="private-bg">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80" alt="Private dining room" loading="lazy">
+            <div class="private-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="private-content reveal">
+                <span class="label-caps section-label">EXCLUSIVE</span>
+                <h2 class="headline-md">Private <em>Dining</em></h2>
+                <p class="body-lg">For those seeking the ultimate in discretion and personalized service. Our private suites offer a bespoke culinary journey tailored to your specific desires, perfect for celebrations that demand nothing less than perfection.</p>
+                <a href="#reserve" class="btn btn-primary btn-glow">Inquire Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation CTA -->
+    <section class="section section-reserve" id="reserve">
+        <div class="container">
+            <div class="reserve-card glass-card reveal">
+                <div class="reserve-content">
+                    <span class="label-caps section-label">BOOK YOUR EXPERIENCE</span>
+                    <h2 class="headline-md">Your table awaits at the threshold of <em>excellence</em>.</h2>
+                    <p class="body-lg">Crafting memories through the lens of culinary art.</p>
+                    <form class="reserve-form" id="reserve-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="res-name" placeholder="Your Name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="res-email" placeholder="Email Address" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="date" id="res-date" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <select id="res-guests" class="form-input" required>
+                                    <option value="" disabled selected>Guests</option>
+                                    <option>2 Guests</option>
+                                    <option>4 Guests</option>
+                                    <option>6 Guests</option>
+                                    <option>8+ Guests</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow btn-full">Reserve Your Table</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="nav-logo">LUMINA</span>
+                    <p class="body-md footer-tagline">Crafting memories through the lens of culinary art.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="label-caps">Discover</h4>
+                    <a href="products.html">Menu</a>
+                    <a href="index.html#reserve">Reservations</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+                <div class="footer-col">
+                    <h4 class="label-caps">Visit</h4>
+                    <p class="body-md">124 Artisan Row<br>Metropolis Central</p>
+                    <p class="body-md">Tue – Sun | 18:00 – 23:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="body-md">&copy; 2024 Lumina Gastronomy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Side Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3 class="headline-sm">Your Selection</h3>
+            <button class="cart-close" id="cart-close" aria-label="Close cart">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="cart-drawer-body" id="cart-items">
+            <div class="cart-empty">
+                <p class="body-md">Your cart is empty</p>
+                <a href="products.html" class="btn btn-ghost">Explore Menu</a>
+            </div>
+        </div>
+        <div class="cart-drawer-footer" id="cart-footer" style="display:none;">
+            <div class="cart-subtotal">
+                <span class="body-md">Subtotal</span>
+                <span class="headline-sm" id="cart-subtotal">$0.00</span>
+            </div>
+            <p class="cart-shipping label-caps">Complimentary for orders above $200.00</p>
+            <a href="checkout.html" class="btn btn-primary btn-glow btn-full">Proceed to Checkout</a>
+        </div>
+    </aside>
+
+    <script src="products.js?v=1.3"></script>
+    <script src="cart.js?v=1.3"></script>
+    <script src="app.js?v=1.3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const featuredGrid = document.getElementById('featured-grid');
+            if (featuredGrid && typeof PRODUCTS !== 'undefined') {
+                // Pick 3 high-end dishes for the home page
+                const featuredIds = ['wagyu', 'risotto', 'tuna'];
+                const featured = PRODUCTS.filter(p => featuredIds.includes(p.id));
+                featuredGrid.innerHTML = featured.map(p => `
+                    <a href="product-detail.html?dish=${p.id}" class="featured-card reveal visible" style="display:block">
+                        <div class="featured-card-img">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy">
+                            <div class="featured-card-overlay">
+                                <span class="label-caps">VIEW DETAILS</span>
+                            </div>
+                        </div>
+                        <div class="featured-card-info">
+                            <span class="label-caps">${p.category}</span>
+                            <h3>${p.name}</h3>
+                            <p class="price">$${p.price.toFixed(2)}</p>
+                        </div>
+                    </a>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details — LUMINA</title>
+    <meta name="description" content="An extraordinary sensory journey featuring the finest ingredients and culinary craftsmanship.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>(function(){const t=localStorage.getItem('lumina-theme');if(t==='light')document.documentElement.classList.add('light-mode');})();</script>
+</head>
+<body>
+    <nav class="nav scrolled" id="main-nav">
+        <div class="nav-inner">
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links-left">
+                <a href="products.html" class="nav-link">Cuisine</a>
+                <a href="index.html#experience" class="nav-link">Experience</a>
+            </div>
+            <a href="index.html" class="nav-logo">LUMINA</a>
+            <div class="nav-links-right">
+                <a href="index.html#events" class="nav-link">Events</a>
+                <a href="index.html#private-dining" class="nav-link">Private Dining</a>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; position:absolute; right:var(--gutter)">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+                <button class="nav-cart" id="cart-toggle" aria-label="Open cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="products.html" class="mobile-link">Cuisine</a>
+        <a href="checkout.html" class="mobile-link">Checkout</a>
+    </div>
+
+    <section class="detail-section section">
+        <div class="container">
+            <div class="detail-grid" id="detail-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Culinary Gallery -->
+    <section class="detail-gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="label-caps section-label">MORE CREATIONS</span>
+                <h2 class="headline-md">Culinary <em>Gallery</em></h2>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="nav-logo">LUMINA</span>
+                    <p class="body-md footer-tagline">Crafting memories through the lens of culinary art.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="label-caps">Discover</h4>
+                    <a href="products.html">Menu</a>
+                    <a href="index.html#reserve">Reservations</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+                <div class="footer-col">
+                    <h4 class="label-caps">Visit</h4>
+                    <p class="body-md">124 Artisan Row<br>Metropolis Central</p>
+                    <p class="body-md">Tue – Sun | 18:00 – 23:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="body-md">&copy; 2024 Lumina Gastronomy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header"><h3 class="headline-sm">Your Selection</h3><button class="cart-close" id="cart-close" aria-label="Close cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <div class="cart-drawer-body" id="cart-items"><div class="cart-empty"><p class="body-md">Your cart is empty</p></div></div>
+        <div class="cart-drawer-footer" id="cart-footer" style="display:none;">
+            <div class="cart-subtotal"><span class="body-md">Subtotal</span><span class="headline-sm" id="cart-subtotal">$0.00</span></div>
+            <p class="cart-shipping label-caps">Complimentary for orders above $200.00</p>
+            <a href="checkout.html" class="btn btn-primary btn-glow btn-full">Proceed to Checkout</a>
+        </div>
+    </aside>
+
+    <script src="products.js?v=1.3"></script>
+    <script src="cart.js?v=1.3"></script>
+    <script src="app.js?v=1.3"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        window.scrollTo(0, 0);
+
+        const params = new URLSearchParams(window.location.search);
+        const dishId = params.get('dish');
+        
+        // If no dishId, redirect to products page to avoid "repeated products" confusion
+        if (!dishId) {
+            window.location.href = 'products.html';
+            return;
+        }
+
+        const product = getProduct(dishId);
+        
+        if (!product) {
+            window.location.href = 'products.html';
+            return;
+        }
+
+        let qty = 1;
+        document.title = product.name + ' — LUMINA';
+
+        const grid = document.getElementById('detail-grid');
+        grid.innerHTML = `
+            <div class="detail-image reveal visible">
+                <img src="${product.image}" alt="${product.name}">
+                ${product.chefRec ? '<div class="chef-badge">CHEF\'S CHOICE</div>' : ''}
+            </div>
+            <div class="detail-info reveal visible">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="label-caps">${product.category}</span>
+                    <span class="label-caps" style="color:var(--outline); font-size:10px">${product.allergens.length > 0 ? 'Allergens: ' + product.allergens.join(', ') : 'Allergen Free'}</span>
+                </div>
+                <h1>${product.name}</h1>
+                <p class="detail-price">$${product.price.toFixed(2)}</p>
+                <p class="detail-desc">${product.desc}</p>
+                <div class="detail-meta">
+                    <div class="detail-meta-item">
+                        <span class="label-caps">Preparation</span>
+                        <span class="body-md">${product.prep}</span>
+                    </div>
+                    <div class="detail-meta-item">
+                        <span class="label-caps">Serves</span>
+                        <span class="body-md">${product.serves}</span>
+                    </div>
+                    <div class="detail-meta-item">
+                        <span class="label-caps">Pairings</span>
+                        <span class="body-md">${product.pairings.join(', ')}</span>
+                    </div>
+                </div>
+                <div class="qty-selector">
+                    <button class="qty-btn" id="qty-minus">−</button>
+                    <span class="qty-value" id="qty-value">1</span>
+                    <button class="qty-btn" id="qty-plus">+</button>
+                </div>
+                <div class="detail-actions">
+                    <button class="btn btn-primary btn-glow" id="add-to-cart" style="flex:1">Add to Cart — $${product.price.toFixed(2)}</button>
+                    <a href="products.html" class="btn btn-ghost">Back to Menu</a>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('qty-minus').addEventListener('click', () => {
+            qty = Math.max(1, qty - 1);
+            document.getElementById('qty-value').textContent = qty;
+            document.getElementById('add-to-cart').textContent = 'Add to Cart — $' + (product.price * qty).toFixed(2);
+        });
+        document.getElementById('qty-plus').addEventListener('click', () => {
+            qty++;
+            document.getElementById('qty-value').textContent = qty;
+            document.getElementById('add-to-cart').textContent = 'Add to Cart — $' + (product.price * qty).toFixed(2);
+        });
+        document.getElementById('add-to-cart').addEventListener('click', () => {
+            LuminaCart.add({ 
+                id: product.id, 
+                name: product.name, 
+                category: product.category, 
+                price: product.price, 
+                image: product.image 
+            });
+            if (qty > 1) {
+                const item = LuminaCart.items.find(i => i.id === product.id);
+                if (item) {
+                    item.qty += (qty - 1);
+                    LuminaCart.save();
+                }
+            }
+        });
+
+        // Randomized Gallery of other products
+        const others = PRODUCTS.filter(p => p.id !== product.id)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3);
+            
+        document.getElementById('gallery-grid').innerHTML = others.map(p => `
+            <a href="product-detail.html?dish=${p.id}" class="gallery-item reveal visible">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+            </a>
+        `).join('');
+    });
+    </script>
+</body>
+</html>

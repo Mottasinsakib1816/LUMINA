@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — LUMINA</title>
+    <meta name="description" content="Secure checkout for your Lumina dining experience. Military-grade encryption.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>(function(){const t=localStorage.getItem('lumina-theme');if(t==='light')document.documentElement.classList.add('light-mode');})();</script>
+</head>
+<body>
+    <nav class="nav scrolled" id="main-nav">
+        <div class="nav-inner">
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links-left">
+                <a href="products.html" class="nav-link">Cuisine</a>
+                <a href="index.html#experience" class="nav-link">Experience</a>
+            </div>
+            <a href="index.html" class="nav-logo">LUMINA</a>
+            <div class="nav-links-right">
+                <a href="index.html#events" class="nav-link">Events</a>
+                <a href="index.html#private-dining" class="nav-link">Private Dining</a>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; position:absolute; right:var(--gutter)">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+                <button class="nav-cart" id="cart-toggle" aria-label="Open cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="products.html" class="mobile-link">Cuisine</a>
+    </div>
+
+    <section class="checkout-section section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:48px">
+                <span class="label-caps section-label">SECURE CHECKOUT</span>
+                <h1 class="headline-md">Complete Your <em>Order</em></h1>
+            </div>
+            <div class="checkout-grid">
+                <!-- Left: Form -->
+                <div class="checkout-form-section">
+                    <!-- Payment Card Visual -->
+                    <div class="payment-card-visual glass-card reveal">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                            <div class="card-chip"></div>
+                            <span class="label-caps" style="color:var(--on-surface-variant)">LUMINA</span>
+                        </div>
+                        <div class="card-number" id="card-display">•••• •••• •••• ••••</div>
+                        <div class="card-details">
+                            <div><span class="label-caps" style="display:block;margin-bottom:4px">CVV</span><span style="font-size:14px" id="cvv-display">•••</span></div>
+                            <div><span class="label-caps" style="display:block;margin-bottom:4px">EXPIRES</span><span style="font-size:14px" id="exp-display">MM/YY</span></div>
+                            <div style="margin-left:auto"><span class="label-caps" style="display:block;margin-bottom:4px">CARDHOLDER</span><span style="font-size:14px" id="name-display">YOUR NAME</span></div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-group reveal">
+                        <h3>Payment Details</h3>
+                        <div class="form-row">
+                            <div class="form-group"><input type="text" placeholder="Cardholder Name" class="form-input" id="ch-name"></div>
+                            <div class="form-group"><input type="text" placeholder="Card Number" class="form-input" id="ch-card" maxlength="19"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><input type="text" placeholder="MM / YY" class="form-input" id="ch-exp" maxlength="5"></div>
+                            <div class="form-group"><input type="text" placeholder="CVV" class="form-input" id="ch-cvv" maxlength="4"></div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-group reveal">
+                        <h3>Delivery Details</h3>
+                        <div class="form-row">
+                            <div class="form-group"><input type="text" placeholder="First Name" class="form-input"></div>
+                            <div class="form-group"><input type="text" placeholder="Last Name" class="form-input"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="grid-column:1/-1"><input type="text" placeholder="Address" class="form-input"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><input type="text" placeholder="City" class="form-input"></div>
+                            <div class="form-group"><input type="text" placeholder="Postal Code" class="form-input"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><input type="email" placeholder="Email Address" class="form-input"></div>
+                            <div class="form-group"><input type="tel" placeholder="Phone" class="form-input"></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-glow btn-full reveal" id="place-order" style="padding:18px;font-size:15px">
+                        Place Order
+                    </button>
+                    <p class="security-note reveal">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                        Your transaction is encrypted with military-grade 256-bit SSL technology.
+                    </p>
+                </div>
+
+                <!-- Right: Summary -->
+                <div class="checkout-summary">
+                    <div class="summary-card glass-card reveal">
+                        <h3 class="headline-sm">Cart Summary</h3>
+                        <div id="checkout-items">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="summary-totals">
+                            <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+                            <div class="summary-row"><span>Service</span><span>$25.00</span></div>
+                            <div class="summary-row"><span>Tax</span><span id="sum-tax">$0.00</span></div>
+                            <div class="summary-row total"><span>Total</span><span id="sum-total">$0.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="nav-logo">LUMINA</span>
+                    <p class="body-md footer-tagline">Crafting memories through the lens of culinary art.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="label-caps">Discover</h4>
+                    <a href="products.html">Menu</a>
+                    <a href="index.html#reserve">Reservations</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+                <div class="footer-col">
+                    <h4 class="label-caps">Visit</h4>
+                    <p class="body-md">124 Artisan Row<br>Metropolis Central</p>
+                    <p class="body-md">Tue – Sun | 18:00 – 23:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="body-md">&copy; 2024 Lumina Gastronomy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header"><h3 class="headline-sm">Your Selection</h3><button class="cart-close" id="cart-close" aria-label="Close cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <div class="cart-drawer-body" id="cart-items"><div class="cart-empty"><p class="body-md">Your cart is empty</p></div></div>
+        <div class="cart-drawer-footer" id="cart-footer" style="display:none;">
+            <div class="cart-subtotal"><span class="body-md">Subtotal</span><span class="headline-sm" id="cart-subtotal">$0.00</span></div>
+            <a href="checkout.html" class="btn btn-primary btn-glow btn-full">Proceed to Checkout</a>
+        </div>
+    </aside>
+
+    <script src="products.js?v=1.3"></script>
+    <script src="cart.js?v=1.3"></script>
+    <script src="app.js?v=1.3"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        function renderCheckout() {
+            const items = LuminaCart.items;
+            const container = document.getElementById('checkout-items');
+            const subtotal = LuminaCart.getTotal();
+            const tax = subtotal * 0.08;
+            const total = subtotal + 25 + tax;
+
+            if (items.length === 0) {
+                container.innerHTML = '<p class="body-md" style="text-align:center;padding:24px 0;color:var(--outline)">Your cart is empty. <a href="products.html" style="color:var(--primary)">Add items</a></p>';
+            } else {
+                container.innerHTML = items.map(item => `
+                    <div class="summary-item">
+                        <div class="summary-item-img"><img src="${item.image}" alt="${item.name}"></div>
+                        <div class="summary-item-info"><h4>${item.name}</h4><p>${item.category} × ${item.qty}</p></div>
+                        <span class="summary-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('sum-subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('sum-tax').textContent = '$' + tax.toFixed(2);
+            document.getElementById('sum-total').textContent = '$' + total.toFixed(2);
+        }
+
+        renderCheckout();
+
+        // Live card preview
+        const cardInput = document.getElementById('ch-card');
+        const nameInput = document.getElementById('ch-name');
+        const expInput = document.getElementById('ch-exp');
+        const cvvInput = document.getElementById('ch-cvv');
+
+        if (cardInput) cardInput.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 16);
+            v = v.replace(/(.{4})/g, '$1 ').trim();
+            e.target.value = v;
+            document.getElementById('card-display').textContent = v || '•••• •••• •••• ••••';
+        });
+        if (nameInput) nameInput.addEventListener('input', (e) => {
+            document.getElementById('name-display').textContent = e.target.value.toUpperCase() || 'YOUR NAME';
+        });
+        if (expInput) expInput.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 4);
+            if (v.length > 2) v = v.substring(0, 2) + '/' + v.substring(2);
+            e.target.value = v;
+            document.getElementById('exp-display').textContent = v || 'MM/YY';
+        });
+        if (cvvInput) cvvInput.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 4);
+            e.target.value = v;
+            document.getElementById('cvv-display').textContent = v || '•••';
+        });
+
+        document.getElementById('place-order').addEventListener('click', () => {
+            if (LuminaCart.items.length === 0) {
+                LuminaCart.showNotification('Please add items to your cart first');
+                return;
+            }
+
+            // Save order info for success page
+            const orderData = {
+                items: JSON.parse(JSON.stringify(LuminaCart.items)),
+                subtotal: LuminaCart.getTotal(),
+                total: LuminaCart.getTotal() + 25 + (LuminaCart.getTotal() * 0.08)
+            };
+            localStorage.setItem('lumina-last-order', JSON.stringify(orderData));
+
+            LuminaCart.showNotification('Order placed successfully! ✨');
+            
+            // Clear cart
+            LuminaCart.items = [];
+            LuminaCart.save();
+            
+            setTimeout(() => {
+                window.location.href = 'success.html';
+            }, 1000);
+        });
+    });
+    </script>
+</body>
+</html>
